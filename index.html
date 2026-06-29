@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StethoscopeDreamers — Free MDCAT 2026 Prep</title>
+<link rel="icon" type="image/svg+xml" href="https://stethoscope-dreamers.vercel.app/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{overflow:hidden;height:100%}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);overflow:hidden;height:100%;-webkit-font-smoothing:antialiased;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+
+:root{
+  --bg:#030712;
+  --bg2:#080e1a;
+  --bg3:#0d1525;
+  --card:rgba(255,255,255,0.03);
+  --border:rgba(255,255,255,0.06);
+  --text:#f1f5f9;
+  --text2:#94a3b8;
+  --text3:#64748b;
+  --green:#10b981;
+  --green2:#34d399;
+  --green3:#059669;
+  --teal:#14b8a6;
+  --nav:rgba(3,7,18,0.72);
+  --glass:rgba(3,7,18,0.5);
+  --wa:#25d366;
+  --b1:rgba(16,185,129,0.35);
+  --b2:rgba(20,184,166,0.25);
+  --b3:rgba(5,150,105,0.2);
+  --b4:rgba(13,148,136,0.15);
+  --b5:rgba(52,211,153,0.15);
+}
+[data-theme="light"]{
+  --bg:#f8fafc;
+  --bg2:#f1f5f9;
+  --bg3:#e2e8f0;
+  --card:rgba(255,255,255,0.6);
+  --border:rgba(0,0,0,0.07);
+  --text:#0f172a;
+  --text2:#475569;
+  --text3:#94a3b8;
+  --green:#059669;
+  --green2:#10b981;
+  --green3:#047857;
+  --teal:#0d9488;
+  --nav:rgba(248,250,252,0.78);
+  --glass:rgba(248,250,252,0.55);
+  --b1:rgba(16,185,129,0.12);
+  --b2:rgba(20,184,166,0.08);
+  --b3:rgba(5,150,105,0.07);
+  --b4:rgba(13,148,136,0.06);
+  --b5:rgba(52,211,153,0.06);
+}
+
+/* === MESH GRADIENT BACKGROUND === */
+#bg-mesh{position:fixed;inset:0;z-index:0;pointer-events:none;background-color:var(--bg);background-image:radial-gradient(ellipse 65% 50% at 12% 25%,var(--b1) 0%,transparent 70%),radial-gradient(ellipse 50% 60% at 82% 18%,var(--b2) 0%,transparent 70%),radial-gradient(ellipse 55% 45% at 42% 78%,var(--b3) 0%,transparent 70%),radial-gradient(ellipse 40% 50% at 70% 85%,var(--b4) 0%,transparent 65%),radial-gradient(ellipse 45% 40% at 8% 65%,var(--b5) 0%,transparent 65%);transition:background-color .8s}
+#bg-mesh .grid{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:28px 28px}
+[data-theme="light"] #bg-mesh .grid{background-image:radial-gradient(circle,rgba(0,0,0,0.04) 1px,transparent 1px)}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--green);border-radius:2px}
+::selection{background:rgba(52,211,153,0.2)}
+
+#scroll-wrap{position:fixed;top:0;left:0;width:100%;will-change:transform;z-index:1}
+#three-canvas{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.content{z-index:2;position:relative;pointer-events:none}
+.content>*{pointer-events:auto}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--nav) 70%,color-mix(in srgb,var(--green) 6%,transparent));backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);border-bottom:1px solid var(--border);transition:transform .4s cubic-bezier(.4,0,.2,1),background .6s;transform:translateY(0)}
+nav.hidden{transform:translateY(-100%)}
+nav::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--green),var(--teal),var(--green2),transparent);opacity:.7}
+.nav-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;color:var(--text);text-decoration:none}
+.nav-logo img{width:28px;height:28px;border-radius:6px}
+.nav-logo span{color:var(--green2)}
+.nav-links{display:flex;align-items:center;gap:20px;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:13px;font-weight:500;transition:color .25s}
+.nav-links a:hover{color:var(--green2)}
+.nav-cta{background:linear-gradient(135deg,var(--green),var(--teal));color:#fff!important;padding:9px 22px;border-radius:8px;font-weight:700!important;font-size:13px;transition:transform .25s,box-shadow .3s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(16,185,129,.3)}
+.theme-btn{background:var(--card);border:1px solid var(--border);border-radius:100px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.3s;color:var(--text2);font-size:15px}
+.theme-btn:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.theme-btn span{transition:transform .5s cubic-bezier(.68,-.55,.27,1.55);display:block}
+[data-theme="light"] .theme-btn span{transform:rotate(360deg)}
+
+#smooth-height{position:absolute;left:0;top:0;pointer-events:none;width:1px;z-index:-1}
+#scroll-wrap{touch-action:none}
+#scroll-progress{position:fixed;right:0;top:0;z-index:99;width:3px;height:100%;pointer-events:none;background:var(--border);opacity:0;transition:opacity .6s}
+#scroll-progress.show{opacity:1}
+#scroll-progress .thumb{width:100%;border-radius:2px;background:linear-gradient(180deg,var(--green),var(--teal));height:0%;transition:height .08s ease-out}
+
+section{padding:90px 24px;position:relative;z-index:2}
+.section-inner{max-width:1040px;margin:0 auto;width:100%}
+
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding-top:80px;padding-bottom:60px}
+.hero-wrap{position:relative;z-index:1;padding:36px 44px;max-width:680px;margin:0 auto;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:28px;transition:background .6s}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,rgba(16,185,129,0.12),rgba(20,184,166,0.08));border:1px solid rgba(16,185,129,0.2);border-radius:100px;padding:6px 14px;font-size:12px;font-weight:500;color:var(--green2);margin-bottom:20px;letter-spacing:.2px}
+.hero h1{font-size:clamp(30px,6vw,64px);font-weight:800;line-height:1.05;margin-bottom:16px;background:linear-gradient(180deg,var(--text) 30%,var(--green2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:clamp(14px,1.8vw,19px);color:var(--text2);max-width:500px;margin:0 auto 28px;line-height:1.65}
+.hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-p{background:linear-gradient(135deg,var(--green),var(--teal));color:#fff;border:none;padding:14px 32px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .25s,box-shadow .3s}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(16,185,129,.3)}
+.btn-wa{background:var(--wa);color:#fff;border:none;padding:14px 28px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .25s,box-shadow .3s}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.3)}
+.btn-s{background:var(--card);color:var(--text);border:1px solid var(--border);padding:14px 26px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.25s}
+.btn-s:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.hero-stats{display:flex;justify-content:center;gap:32px;margin-top:32px;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat-n{font-size:24px;font-weight:800;background:linear-gradient(135deg,var(--green),var(--green2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-stat-l{font-size:12px;color:var(--text3);margin-top:2px}
+
+.s-l{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--green2);margin-bottom:8px}
+.s-t{font-size:clamp(24px,3.5vw,40px);font-weight:800;line-height:1.1;margin-bottom:12px;color:var(--text)}
+.s-st{font-size:15px;color:var(--text2);max-width:540px;line-height:1.65;margin-bottom:40px}
+
+.wf{background:var(--bg2);transition:background .6s}
+.wg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.wc{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;transition:.3s;position:relative;overflow:hidden}
+.wc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--green2),transparent);opacity:0;transition:opacity .4s}
+.wc:hover::before{opacity:1}
+.wc:hover{border-color:rgba(16,185,129,0.3);transform:translateY(-3px)}
+.wc-ic{font-size:28px;margin-bottom:12px;color:var(--green2);display:block}
+.wc h3{font-size:17px;font-weight:700;margin-bottom:6px;color:var(--text)}
+.wc p{font-size:13px;color:var(--text2);line-height:1.65}
+.wc strong{color:var(--green2)}
+
+.sb{background:var(--bg3);transition:background .6s}
+.sbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 14px;text-align:center;transition:.3s}
+.sc:hover{border-color:rgba(16,185,129,0.3);transform:translateY(-2px)}
+.sc .e{font-size:28px;margin-bottom:8px;display:block}
+.sc h4{font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px}
+.sc p{font-size:12px;color:var(--text3)}
+.sc-c{font-size:11px;color:var(--green2);font-weight:600;margin-top:6px;display:inline-block;background:color-mix(in srgb,var(--card) 60%,var(--green) 10%);padding:2px 10px;border-radius:100px}
+
+.hw{background:var(--bg2);transition:background .6s}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;counter-reset:st}
+.step{text-align:center;padding:24px 14px;position:relative}
+.step::before{counter-increment:st;content:counter(st);position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:52px;font-weight:800;color:color-mix(in srgb,var(--green) 10%,transparent);line-height:1;font-family:'Inter',sans-serif}
+.st-ep{font-size:32px;margin-bottom:12px;color:var(--green2);display:block}
+.step h4{font-size:16px;font-weight:700;margin-bottom:5px;color:var(--text)}
+.step p{font-size:13px;color:var(--text3);line-height:1.6;max-width:220px;margin:0 auto}
+
+.sp{background:var(--bg3);text-align:center;transition:background .6s}
+.sp-n{font-size:clamp(40px,6vw,80px);font-weight:800;background:linear-gradient(135deg,var(--green),var(--green2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.sp-l{font-size:17px;color:var(--text2);margin-top:4px;margin-bottom:24px}
+.sp-t{max-width:480px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px}
+.sp-t p{font-size:14px;color:var(--text2);font-style:italic;line-height:1.65;margin-bottom:8px}
+.sp-t cite{font-size:12px;color:var(--green2);font-style:normal;font-weight:600}
+
+.wa-section{background:linear-gradient(135deg,rgba(37,211,102,0.04),rgba(7,94,84,0.06));border-top:1px solid rgba(37,211,102,0.1);border-bottom:1px solid rgba(37,211,102,0.1)}
+.wa-box{max-width:640px;margin:0 auto;text-align:center;padding:8px 0}
+.wa-box .wa-icon{font-size:48px;margin-bottom:12px;display:block}
+.wa-box h3{font-size:22px;font-weight:800;color:var(--text);margin-bottom:8px}
+.wa-box p{font-size:14px;color:var(--text2);max-width:420px;margin:0 auto 20px;line-height:1.65}
+.wa-btn{display:inline-flex;align-items:center;gap:8px;background:var(--wa);color:#fff;padding:13px 32px;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;transition:transform .25s,box-shadow .3s}
+.wa-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(37,211,102,.35)}
+.wa-count{font-size:12px;color:var(--text3);margin-top:10px}
+
+.wm-section{display:none;position:relative;z-index:2;padding:40px 24px 0;overflow:hidden;background:var(--bg);transition:background .6s}
+@media(min-width:769px){.wm-section{display:block}}
+.wm-inner{max-width:1040px;margin:0 auto}
+.wm-text{font-size:clamp(48px,10vw,130px);font-weight:900;letter-spacing:-3px;text-align:center;color:transparent;-webkit-text-stroke:2px var(--text3);opacity:.35;position:relative;line-height:1;pointer-events:none;-webkit-user-select:none;user-select:none}
+.wm-text::before{content:attr(data-text);position:absolute;inset:0;background:linear-gradient(135deg,var(--green),var(--teal),var(--green2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;-webkit-mask:radial-gradient(circle 140px at var(--mx,50%) var(--my,50%),black 25%,transparent 70%);mask:radial-gradient(circle 140px at var(--mx,50%) var(--my,50%),black 25%,transparent 70%)}
+
+.fc{background:var(--bg2);text-align:center;padding-bottom:110px;transition:background .6s}
+.fc h2{font-size:clamp(24px,3.5vw,42px);font-weight:800;line-height:1.1;margin-bottom:12px}
+.fc p{font-size:15px;color:var(--text2);max-width:440px;margin:0 auto 24px;line-height:1.65}
+.fc .btn-p{font-size:17px;padding:15px 40px}
+.ub{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--green2) 8%,transparent);border:1px solid color-mix(in srgb,var(--green2) 18%,transparent);border-radius:100px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--green2);margin-bottom:18px}
+.app-links{margin-top:16px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.app-links a{color:var(--text3);text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:6px;transition:color .25s}
+.app-links a:hover{color:var(--green2)}
+
+footer{position:relative;z-index:2;text-align:center;padding:56px 24px 40px;background:var(--bg);border-top:1px solid var(--border);transition:background .6s;overflow:hidden}
+footer::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:200px;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent)}
+.foot-inner{position:relative;z-index:1;max-width:500px;margin:0 auto}
+.foot-badge{font-size:11px;color:var(--green2);font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;display:block}
+footer p{font-size:13px;color:var(--text3);line-height:1.65}
+footer a{color:var(--green2);text-decoration:none}
+footer a:hover{color:var(--green)}
+
+@media(max-width:768px){
+  nav{padding:10px 14px}
+  .nav-links{gap:10px}
+  .nav-links a{font-size:12px}
+  .nav-links li:not(:last-child){display:none}
+  section{padding:60px 14px}
+  .hero{min-height:90vh}
+  .hero-wrap{padding:24px 18px;border-radius:20px}
+  .hero-stats{gap:16px}
+  .hero-stat-n{font-size:20px}
+  .wg,.sbg{grid-template-columns:1fr}
+  .st{grid-template-columns:1fr 1fr}
+  footer{padding:36px 14px 24px}
+}
+@media(max-width:480px){
+  .st{grid-template-columns:1fr}
+  .hero-cta{flex-direction:column;align-items:center}
+  .btn-p,.btn-wa,.btn-s{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div id="bg-mesh"><div class="grid"></div></div>
+
+<nav>
+  <a href="https://stethoscope-dreamers.vercel.app" class="nav-logo" target="_blank">
+    <img src="https://stethoscope-dreamers.vercel.app/nav-logo.png" alt="" onerror="this.style.display='none'">
+    Stethoscope<span>Dreamers</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#why">Why Free</a></li>
+    <li><a href="#subjects">Subjects</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><button class="theme-btn" id="themeBtn" aria-label="Toggle theme"><span>☀️</span></button></li>
+    <li><a href="https://stethoscope-dreamers.vercel.app" target="_blank" class="nav-cta">Start Free</a></li>
+  </ul>
+</nav>
+
+<canvas id="three-canvas"></canvas>
+
+<div id="scroll-wrap">
+<div class="content">
+
+<section class="hero" id="hero">
+  <div class="hero-wrap">
+    <div class="hero-badge">Free forever · 6,000+ MCQs · AI explanations</div>
+    <h1>Your MDCAT 2026<br>Breakthrough Starts Here</h1>
+    <p>Everything you need to crack the August 16 exam — chapter-wise practice, AI-powered explanations, and full mock tests. No fees. No catch.</p>
+    <div class="hero-cta">
+      <a href="https://stethoscope-dreamers.vercel.app" target="_blank" class="btn-p">Start Practicing Free →</a>
+      <a href="https://chat.whatsapp.com/LVz0dcL5MCsBLNaFvygpOe" target="_blank" class="btn-wa">Join WhatsApp Community</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-n">1,000+</div><div class="hero-stat-l">Community Members</div></div>
+      <div class="hero-stat"><div class="hero-stat-n">500+</div><div class="hero-stat-l">Active App Users</div></div>
+      <div class="hero-stat"><div class="hero-stat-n">6,000+</div><div class="hero-stat-l">MCQs & Growing Daily</div></div>
+      <div class="hero-stat"><div class="hero-stat-n">5</div><div class="hero-stat-l">Subjects Covered</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="wf" id="why">
+  <div class="section-inner">
+    <div class="s-l">Why Free</div>
+    <h2 class="s-t">Medical prep shouldn't cost a fortune.</h2>
+    <p class="s-st">While other platforms charge thousands, we believe every student deserves the same shot at their dream medical college.</p>
+    <div class="wg">
+      <div class="wc"><span class="wc-ic">🩺</span><h3>Completely Free. Forever.</h3><p><strong>No Rs. 7,000 fees.</strong> No hidden charges, no premium tier, no credit card needed.</p></div>
+      <div class="wc"><span class="wc-ic">🤖</span><h3>Dr. Expert AI Tutor</h3><p>Ask anything about MDCAT — subject doubts, study strategies, or a motivational boost. AI explanations for every MCQ.</p></div>
+      <div class="wc"><span class="wc-ic">📈</span><h3>Built by Students, for Students</h3><p>We're an 18-year-old developer and his siblings. We know the struggle because we're in it too.</p></div>
+      <div class="wc"><span class="wc-ic">🏆</span><h3>Gamified &amp; Addictive</h3><p>Streaks, badges, leaderboards, and confetti — because staying motivated is half the battle.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sb" id="subjects">
+  <div class="section-inner">
+    <div class="s-l">Subjects Covered</div>
+    <h2 class="s-t">Curriculum-aligned. Chapter by chapter.</h2>
+    <p class="s-st">Every MCQ mapped to the PMC syllabus across all five subjects, with more added daily.</p>
+    <div class="sbg">
+      <div class="sc"><span class="e">🧬</span><h4>Biology</h4><p>2,000+ MCQs</p></div>
+      <div class="sc"><span class="e">⚗️</span><h4>Chemistry</h4><p>1,500+ MCQs</p></div>
+      <div class="sc"><span class="e">⚡</span><h4>Physics</h4><p>1,300+ MCQs</p></div>
+      <div class="sc"><span class="e">📖</span><h4>English</h4><p>800+ MCQs</p></div>
+      <div class="sc"><span class="e">🧠</span><h4>Logical Reasoning</h4><p>500+ MCQs</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="hw" id="how">
+  <div class="section-inner">
+    <div class="s-l">How It Works</div>
+    <h2 class="s-t">Three steps to exam readiness.</h2>
+    <p class="s-st">From sign-up to full mock exams — the path is simple and clear.</p>
+    <div class="st">
+      <div class="step"><span class="st-ep">✉️</span><h4>Create Account</h4><p>Sign up with just your email. No payment required. You're in within 30 seconds.</p></div>
+      <div class="step"><span class="st-ep">📚</span><h4>Practice &amp; Learn</h4><p>Pick any chapter or subject. AI explains every answer so you actually learn.</p></div>
+      <div class="step"><span class="st-ep">🔥</span><h4>Build Your Streak</h4><p>Daily practice builds momentum. Earn badges, climb leaderboards, stay consistent.</p></div>
+      <div class="step"><span class="st-ep">🏆</span><h4>Crush the MDCAT</h4><p>Full 180-question mock exams timed exactly like the real thing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sp">
+  <div class="section-inner">
+    <div class="sp-n">1,500+</div>
+    <div class="sp-l">Students already practicing together — growing every day.</div>
+    <div class="sp-t">
+      <p>"I've tried other platforms, but the explanations here actually make sense. And it's completely free."</p>
+      <cite>— Fatima A., 2nd Year Pre-Medical, Lahore</cite>
+    </div>
+  </div>
+</section>
+
+<section class="wa-section">
+  <div class="section-inner">
+    <div class="wa-box">
+      <span class="wa-icon">💬</span>
+      <h3>Join Our MDCAT Community</h3>
+      <p>1,000+ students preparing together on WhatsApp. Daily tips, resources, motivation — all free.</p>
+      <a href="https://chat.whatsapp.com/LVz0dcL5MCsBLNaFvygpOe" target="_blank" class="wa-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Join WhatsApp Community
+      </a>
+      <div class="wa-count">1,000+ members · Daily tips &amp; study resources</div>
+    </div>
+  </div>
+</section>
+
+<section class="fc" id="cta">
+  <div class="section-inner">
+    <div class="ub">📅 MDCAT 2026 — August 16</div>
+    <h2>Your future in medicine<br>is one click away.</h2>
+    <p>Every day you wait is a day of practice you miss. Join 1,500+ students already preparing.</p>
+    <a href="https://stethoscope-dreamers.vercel.app" target="_blank" class="btn-p">Start Practicing Free →</a>
+    <p style="margin-top:12px;font-size:12px;color:var(--text3)">No credit card · No commitment · 30-second signup</p>
+    <div class="app-links">
+      <a href="https://stethoscope-dreamers.vercel.app" target="_blank">Web App →</a>
+      <a href="https://chat.whatsapp.com/LVz0dcL5MCsBLNaFvygpOe" target="_blank">WhatsApp Community →</a>
+    </div>
+  </div>
+</section>
+
+<section class="wm-section">
+  <div class="wm-inner">
+    <div class="wm-text" id="wmText" data-text="Stethoscope Dreamers">Stethoscope Dreamers</div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <span class="foot-badge">Made with ❤️ in Pakistan</span>
+    <p>StethoscopeDreamers — built by a solo developer, his brother (community lead) &amp; sister (content QA).<br>Not affiliated with PMC. Always verify with official sources.</p>
+    <p style="margin-top:12px"><a href="https://stethoscope-dreamers.vercel.app" target="_blank">App</a> · <a href="https://chat.whatsapp.com/LVz0dcL5MCsBLNaFvygpOe" target="_blank">WhatsApp Community</a></p>
+  </div>
+</footer>
+
+</div>
+</div>
+
+<div id="smooth-height"></div>
+<div id="scroll-progress"><div class="thumb" id="scrollThumb"></div></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const html = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+let isDark = localStorage.getItem('sd-theme') !== 'light';
+function applyTheme(dark) {
+  isDark = dark;
+  html.setAttribute('data-theme', dark ? 'dark' : 'light');
+  themeBtn.querySelector('span').textContent = dark ? '☀️' : '🌙';
+  localStorage.setItem('sd-theme', dark ? 'dark' : 'light');
+}
+themeBtn.addEventListener('click', () => applyTheme(!isDark));
+
+const _v = new THREE.Vector3();
+const _up = new THREE.Vector3(0, 1, 0);
+const _q = new THREE.Quaternion();
+
+const canvas = document.getElementById('three-canvas');
+const LP = window.innerWidth < 768 || (navigator.hardwareConcurrency || 8) < 4;
+const PC = LP ? 20 : 50;
+const SS = LP ? 6 : 10;
+
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 200);
+cam.position.set(0, 0, LP ? 15 : 12);
+
+const re = new THREE.WebGLRenderer({ canvas, antialias: !LP, alpha: true });
+re.setClearColor(0x000000, 0);
+re.setSize(innerWidth, innerHeight);
+re.setPixelRatio(1);
+re.toneMapping = THREE.ACESFilmicToneMapping;
+re.toneMappingExposure = 0.8;
+
+const amb = new THREE.AmbientLight(0x224466, 0.15);
+scene.add(amb);
+const key = new THREE.DirectionalLight(0xffeedd, 0.3);
+key.position.set(4, 6, 6);
+scene.add(key);
+
+applyTheme(isDark);
+
+const hg = new THREE.Group();
+scene.add(hg);
+const HR = 2, HH = 8, HT = LP ? 1.8 : 2.2;
+const HP = LP ? 25 : 45;
+const dnaMat = (c, ei) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: ei, metalness: 0, roughness: 0.8 });
+const sm = dnaMat(0x34d399, 0.06);
+const bm = dnaMat(0x10b981, 0.04);
+
+for (let i = 0; i < HP; i++) {
+  const t = i / HP;
+  const a = t * Math.PI * 2 * HT;
+  const y = (t - 0.5) * HH;
+  const x1 = Math.cos(a) * HR, z1 = Math.sin(a) * HR;
+  const x2 = Math.cos(a + Math.PI) * HR, z2 = Math.sin(a + Math.PI) * HR;
+  const sz = LP ? 0.08 : 0.07 + 0.04 * Math.sin(a * 2);
+  const s1 = new THREE.Mesh(new THREE.SphereGeometry(sz, SS, SS), sm);
+  s1.position.set(x1, y, z1); hg.add(s1);
+  const s2 = new THREE.Mesh(new THREE.SphereGeometry(sz, SS, SS), sm);
+  s2.position.set(x2, y, z2); hg.add(s2);
+  if (i % (LP ? 7 : 4) === 0) {
+    const dx = x2 - x1, dz = z2 - z1;
+    const d = Math.sqrt(dx * dx + dz * dz);
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, d, 4), bm);
+    r.position.set((x1 + x2) / 2, y, (z1 + z2) / 2);
+    _v.set(dx, 0, dz).normalize(); _q.setFromUnitVectors(_up, _v); r.quaternion.copy(_q);
+    hg.add(r);
+  }
+}
+
+const pg = new THREE.BufferGeometry();
+const pp = new Float32Array(PC * 3);
+const spd = new Float32Array(PC);
+for (let i = 0; i < PC; i++) {
+  pp[i * 3] = (Math.random() - 0.5) * 24;
+  pp[i * 3 + 1] = (Math.random() - 0.5) * 24;
+  pp[i * 3 + 2] = (Math.random() - 0.5) * 14 - 2;
+  spd[i] = 0.1 + Math.random() * 0.2;
+}
+pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+const pm = new THREE.PointsMaterial({ color: 0x34d399, size: 0.04, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
+const pts = new THREE.Points(pg, pm);
+scene.add(pts);
+const pps = pts.geometry.attributes.position.array;
+
+const acc = [];
+const am = sm.clone(); am.opacity = 0; am.transparent = true;
+const a1 = new THREE.Group();
+for (let i = 0; i < 5; i++) {
+  const a = (i / 5) * Math.PI * 2;
+  const d = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 6), am.clone());
+  d.position.set(Math.cos(a) * 1.3, Math.sin(a) * 1.3, 0); a1.add(d);
+}
+a1.position.set(-2.8, -1.8, -1); scene.add(a1); acc.push({ g: a1, op: 0, to: 0 });
+
+const a2 = new THREE.Group();
+for (let i = 0; i < 4; i++) {
+  const x = -1.2 + i * 0.8;
+  const n = new THREE.Mesh(new THREE.SphereGeometry(0.04, 4, 4), am.clone());
+  n.position.set(x, 0, 0); a2.add(n);
+  if (i > 0) {
+    const ln = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.8, 4), am.clone());
+    ln.position.set(x - 0.4, 0, 0); a2.add(ln);
+  }
+}
+a2.position.set(2.8, 1.2, 0); scene.add(a2); acc.push({ g: a2, op: 0, to: 0 });
+
+const mx = { x: 0, y: 0, tx: 0, ty: 0 };
+let sp = 0, st = 0;
+
+document.addEventListener('mousemove', e => { mx.tx = (e.clientX / innerWidth) * 2 - 1; mx.ty = -(e.clientY / innerHeight) * 2 + 1; });
+document.addEventListener('touchmove', e => { const t = e.touches[0]; if (t) { mx.tx = (t.clientX / innerWidth) * 2 - 1; mx.ty = -(t.clientY / innerHeight) * 2 + 1; } }, { passive: true });
+window.addEventListener('resize', () => {
+  cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); re.setSize(innerWidth, innerHeight);
+  updateScrollHeight();
+});
+
+// === SMOOTH SCROLL ===
+const wrap = document.getElementById('scroll-wrap');
+const heightEl = document.getElementById('smooth-height');
+const progEl = document.getElementById('scroll-progress');
+const thumbEl = document.getElementById('scrollThumb');
+let targetY = 0, currentY = 0, maxY = 0;
+let touchY = 0, lastTouchY = 0, isTouching = false;
+let velocityY = 0;
+const navEl = document.querySelector('nav');
+const MOMENTUM_DECAY = 0.93;
+const MIN_VELOCITY = 0.5;
+
+function updateScrollHeight() {
+  const h = wrap.scrollHeight;
+  heightEl.style.height = h + 'px';
+  maxY = Math.max(0, h - innerHeight);
+  if (targetY > maxY) targetY = maxY;
+  progEl.classList.toggle('show', maxY > 60);
+}
+updateScrollHeight();
+
+function clampY(v) { return Math.max(0, Math.min(v, maxY)); }
+
+function scrollToY(y) {
+  targetY = clampY(y);
+  if (maxY > 0) st = targetY / maxY;
+}
+
+window.addEventListener('wheel', e => {
+  e.preventDefault();
+  let dy = e.deltaY;
+  if (e.deltaMode === 1) dy *= 16;
+  scrollToY(targetY + dy * 1.1);
+}, { passive: false });
+
+window.addEventListener('touchstart', e => {
+  touchY = e.touches[0].clientY;
+  lastTouchY = touchY;
+  isTouching = true;
+  velocityY = 0;
+}, { passive: true });
+
+window.addEventListener('touchmove', e => {
+  if (!isTouching) return;
+  const cy = e.touches[0].clientY;
+  const dy = lastTouchY - cy;
+  velocityY = velocityY * 0.4 + dy * 0.6;
+  lastTouchY = cy;
+  scrollToY(targetY + dy);
+}, { passive: true });
+
+window.addEventListener('touchend', () => { isTouching = false; }, { passive: true });
+
+window.addEventListener('keydown', e => {
+  const map = { ArrowDown: 80, ArrowUp: -80, PageDown: innerHeight * 0.8, PageUp: -innerHeight * 0.8, ' ': innerHeight * 0.8 };
+  const dy = map[e.key];
+  if (dy != null) { e.preventDefault(); scrollToY(targetY + dy); }
+});
+
+// Anchor link support
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) {
+      e.preventDefault();
+      scrollToY(el.offsetTop - 80);
+    }
+  });
+});
+
+// Hash on load
+if (location.hash) {
+  const id = location.hash.slice(1);
+  const el = document.getElementById(id);
+  if (el) {
+    requestAnimationFrame(() => scrollToY(el.offsetTop - 80));
+  }
+}
+
+// Watermark shine tracking
+const wmEl = document.getElementById('wmText');
+const wmSec = wmEl?.closest('.wm-section');
+if (wmSec && wmEl) {
+  wmSec.addEventListener('mousemove', e => {
+    const r = wmSec.getBoundingClientRect();
+    wmEl.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    wmEl.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+}
+
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.getElapsedTime();
+
+  // Smooth scroll — momentum
+  if (!isTouching && Math.abs(velocityY) > MIN_VELOCITY && maxY > 0) {
+    targetY = clampY(targetY + velocityY);
+    velocityY *= MOMENTUM_DECAY;
+    if (maxY > 0) st = targetY / maxY;
+  } else if (!isTouching && Math.abs(velocityY) > 0) {
+    velocityY = 0;
+  }
+
+  currentY = THREE.MathUtils.damp(currentY, targetY, 6, dt);
+  wrap.style.transform = `translateY(-${currentY}px)`;
+  sp = THREE.MathUtils.damp(sp, st, 3, dt);
+
+  // Nav hide/show on scroll direction
+  const ndy = targetY - (navEl._prevY || 0);
+  navEl._prevY = targetY;
+  if (ndy > 3 && targetY > 60) navEl.classList.add('hidden');
+  else if (ndy < -3 || targetY < 10) navEl.classList.remove('hidden');
+
+  // Scroll progress
+  const pct = maxY > 0 ? (currentY / maxY) : 0;
+  thumbEl.style.height = `${pct * 100}%`;
+
+  mx.x = THREE.MathUtils.damp(mx.x, mx.tx, 5, dt);
+  mx.y = THREE.MathUtils.damp(mx.y, mx.ty, 5, dt);
+
+  // Helix
+  const sr = sp * Math.PI * 2;
+  hg.rotation.x = mx.y * 0.06 + Math.sin(t * 0.04) * 0.015;
+  hg.rotation.y = t * 0.06 + sr + mx.x * 0.08;
+  hg.rotation.z = Math.sin(t * 0.04) * 0.01;
+  const hf = Math.max(0, 1 - Math.pow(sp * 3.5, 1.8));
+  hg.children.forEach(c => { if (c.material && c.material.transparent) c.material.opacity = hf; });
+
+  for (let i = 0; i < PC; i++) {
+    pps[i * 3 + 1] += Math.sin(t * spd[i] + i) * 0.0008;
+    pps[i * 3] += Math.cos(t * spd[i] * 0.6 + i * 0.5) * 0.0004;
+    if (Math.abs(pps[i * 3]) > 12) { pps[i * 3] *= -0.85; pps[i * 3 + 1] *= -0.85; }
+  }
+  pts.geometry.attributes.position.needsUpdate = true;
+  pts.position.y = sp * 0.8;
+  pm.opacity = 0.1 + sp * 0.06;
+
+  acc[0].to = (sp > 0.22 && sp < 0.55) ? 0.2 : 0;
+  acc[1].to = (sp > 0.48 && sp < 0.78) ? 0.15 : 0;
+  for (const a of acc) {
+    a.op += (a.to - a.op) * 0.05;
+    if (a.op > 0.01) { a.g.children.forEach(c => { if (c.material) c.material.opacity = a.op; }); a.g.rotation.y += dt * 0.1; }
+  }
+
+  cam.position.x = THREE.MathUtils.damp(cam.position.x, mx.x * 0.2, 4, dt);
+  cam.position.y = THREE.MathUtils.damp(cam.position.y, mx.y * 0.12 + sp * 0.2, 4, dt);
+  cam.lookAt(0, THREE.MathUtils.damp(0, -sp * 0.8, 3, dt), 0);
+  re.render(scene, cam);
+}
+
+animate();
+</script>
+</body>
+</html>
